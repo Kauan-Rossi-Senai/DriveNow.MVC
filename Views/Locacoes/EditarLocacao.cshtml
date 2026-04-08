@@ -1,0 +1,35 @@
+﻿@model DriveNow.MVC.Models.LocacaoView
+
+<h1>Editar Locação</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditarLocacao" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="VeiculoId" class="form-label"></label>
+                <select asp-for="VeiculoId" asp-items="ViewBag.Veiculos" class="form-select">
+                    <option value="">-- Selecione um Veículo --</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ClienteId" class="form-label"></label>
+                <select asp-for="ClienteId" asp-items="ViewBag.Clientes" class="form-select">
+                    <option value="">-- Selecione um Cliente --</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DataRetirada" class="form-label"></label>
+                <input asp-for="DataRetirada" class="form-control" type="date" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="DataDevolucao" class="form-label"></label>
+                <input asp-for="DataDevolucao" class="form-control" type="date" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+
+        </form>
+    </div>
+</div>

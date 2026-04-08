@@ -3,3 +3,31 @@
 <h1>Lista de Locações</h1>
 <a href="/Locacoes/CriarLocacao" class="btn btn-primary mb-3">Nova Locação</a>
 
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Veículo</th>
+            <th>Retirada</th>
+            <th>Devolução</th>
+            <th>Valor Total</th>
+            <th>Cliente</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr>
+                <td>@l.NomeVeiculo</td>
+                <td>@l.DataRetirada</td>
+                <td>@l.DataDevolucao</td>
+                <td>R$@l.ValorTotal</td>
+                <td>@l.NomeCliente</td>
+                <td>
+                    <a href="/Locacoes/EditarLocacao/@l.Id" class="btn btn-warning">Editar</a>
+                    <a href="/Locacoes/DeletarLocacao/@l.Id" class="btn btn-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

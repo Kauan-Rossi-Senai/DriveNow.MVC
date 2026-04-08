@@ -1,0 +1,25 @@
+﻿@model DriveNow.MVC.Models.LocacaoView
+
+<h1>Deletar Locação</h1>
+<h4 class="text-danger">Tem certeza que deseja excluir essa locação ?</h4>
+<hr />
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Veículo</dt>
+        <dd class="col-sm-9">@Model.NomeVeiculo</dd>
+        <dt class="col-sm-3">Cliente</dt>
+        <dd class="col-sm-9">@Model.NomeCliente</dd>
+        <dt class="col-sm-3">Retirada</dt>
+        <dd class="col-sm-9">@Model.DataRetirada</dd>
+        <dt class="col-sm-3">Devolução</dt>
+        <dd class="col-sm-9">@Model.DataDevolucao</dd>
+        <dt class="col-sm-3">Valor Total</dt>
+        <dd class="col-sm-9">@Model.ValorTotal</dd>
+    </dl>
+
+    <form asp-action="Deletar" asp-controller="Locacoes" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Confirmar</button>
+        <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>
