@@ -1,0 +1,43 @@
+﻿@model DriveNow.MVC.Models.VeiculoView
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h2 class="text-primary">Cadastro de Veículo</h2>
+        <hr />
+        <form asp-action="CriarVeiculo" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Modelo" class="form-label">Modelo</label>
+                    <input asp-for="Modelo" class="form-control" />
+                    <span asp-validation-for="Modelo" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Placa" class="form-label">Placa</label>
+                    <input asp-for="Placa" class="form-control" />
+                    <span asp-validation-for="Placa" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ValorDiaria" class="form-label">Valor Diária</label>
+                    <input asp-for="ValorDiaria" type="number" class="form-control" />
+                    <span asp-validation-for="ValorDiaria" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="FotoUpload" class="form-label">Foto</label>
+                    <input asp-for="FotoUpload" type="file" class="form-control" accept="image/*" />
+                    <span asp-validation-for="FotoUpload" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="AgenciaId" class="form-label"></label>
+                    <select asp-for="AgenciaId" asp-items="ViewBag.Agencias" class="form-select">
+                        <option value="">-- Selecione uma Agência --</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg">Salvar Veículo</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

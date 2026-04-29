@@ -11,12 +11,12 @@
         public int VeiculoId { get; set; }
         public string? NomeVeiculo { get; set; }
     }
-    public class ClienteView
+    public class Cliente
     {
         public int Id { get; set; }
         public string Nome { get; set; }
     }
-    public class VeiculoView
+    public class Veiculo
     {
         public int Id { get; set; }
         public string Modelo { get; set; }

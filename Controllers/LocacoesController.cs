@@ -33,14 +33,14 @@ namespace DriveNow.MVC.Controllers
         {
             var respVeiculos = await _apiClient.GetAsync("api/Veiculos");
             var respClientes = await _apiClient.GetAsync("api/Clientes");
-            var listVeiculos = new List<VeiculoView>();
-            var listClientes = new List<ClienteView>();
+            var listVeiculos = new List<Veiculo>();
+            var listClientes = new List<Cliente>();
             if (respVeiculos.IsSuccessStatusCode && respClientes.IsSuccessStatusCode)
             {
                 var jsonVeiculos = await respVeiculos.Content.ReadAsStringAsync();
                 var jsonClientes = await respClientes.Content.ReadAsStringAsync();
-                listVeiculos = JsonSerializer.Deserialize<List<VeiculoView>>(jsonVeiculos, _jsonOptions);
-                listClientes = JsonSerializer.Deserialize<List<ClienteView>>(jsonClientes, _jsonOptions);
+                listVeiculos = JsonSerializer.Deserialize<List<Veiculo>>(jsonVeiculos, _jsonOptions);
+                listClientes = JsonSerializer.Deserialize<List<Cliente>>(jsonClientes, _jsonOptions);
             }
             ViewBag.Clientes = new SelectList(listClientes, "Id", "Nome");
             ViewBag.Veiculos = new SelectList(listVeiculos, "Id", "Modelo");
@@ -87,14 +87,14 @@ namespace DriveNow.MVC.Controllers
             {
                 var respVeiculos = await _apiClient.GetAsync("api/Veiculos");
                 var respClientes = await _apiClient.GetAsync("api/Clientes");
-                var listVeiculos = new List<VeiculoView>();
-                var listClientes = new List<ClienteView>();
+                var listVeiculos = new List<Veiculo>();
+                var listClientes = new List<Cliente>();
                 if (respVeiculos.IsSuccessStatusCode && respClientes.IsSuccessStatusCode)
                 {
                     var jsonVeiculos = await respVeiculos.Content.ReadAsStringAsync();
                     var jsonClientes = await respClientes.Content.ReadAsStringAsync();
-                    listVeiculos = JsonSerializer.Deserialize<List<VeiculoView>>(jsonVeiculos, _jsonOptions);
-                    listClientes = JsonSerializer.Deserialize<List<ClienteView>>(jsonClientes, _jsonOptions);
+                    listVeiculos = JsonSerializer.Deserialize<List<Veiculo>>(jsonVeiculos, _jsonOptions);
+                    listClientes = JsonSerializer.Deserialize<List<Cliente>>(jsonClientes, _jsonOptions);
                 }
                 ViewBag.Clientes = new SelectList(listClientes, "Id", "Nome");
                 ViewBag.Veiculos = new SelectList(listVeiculos, "Id", "Modelo");
